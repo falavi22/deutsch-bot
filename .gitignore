@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets and local configuration
+.env*
+!.env.example
+token
+
+# Runtime state (databases, models, temporary media, locks, logs)
+state/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite
+*.db
+*.log
+*.lock
+models/
+media-tmp/
+review-tmp/

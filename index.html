@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deutsch · Flashcards</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="./index.html">D<span>Deutsch</span></a><span class="badge">YOUR DAILY LANGUAGE PRACTICE</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">A LITTLE PRACTICE, EVERY DAY</p><h1>Make German<br>a little more familiar.</h1><p>Collect new words. Turn them into knowledge.</p></section>
+    <nav aria-label="App sections"><button id="libraryTab" class="active" type="button">My cards <span id="count">0</span></button><button id="reviewTab" type="button">Practice</button></nav>
+    <section id="library">
+      <div class="layout">
+        <form id="cardForm" class="panel"><p class="eyebrow" id="formTitle">BUILD YOUR COLLECTION</p><h2 id="formHeading">Add a flashcard</h2>
+          <label for="front">Front · German word or question</label><textarea id="front" placeholder="e.g. der Schmetterling" maxlength="2000" required></textarea>
+          <label for="back">Back · Meaning or answer</label><textarea id="back" placeholder="e.g. the butterfly" maxlength="2000" required></textarea>
+          <button class="primary" id="saveButton" type="submit">+ Add card</button><button id="cancelEdit" type="button" hidden>Cancel editing</button>
+          <p class="small">Saved in this browser on this device. Export a backup to keep your cards safe.</p>
+        </form>
+        <section class="collection"><div class="section-heading"><h2>Your collection</h2><button id="startReview" class="text-button">Practice →</button></div><label class="sr-only" for="search">Search cards</label><input id="search" type="search" placeholder="Search your cards…"><div id="cards"></div></section>
+      </div>
+      <div class="backup"><span>Keep your collection with you.</span><button id="export" type="button">Export cards</button><button id="import" type="button">Import cards</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+    </section>
+    <section id="review" hidden class="practice panel"><div class="section-heading"><h2>Time to practice</h2><span id="progress"></span></div><p id="reviewHint" class="small"></p><button id="flashcard" type="button" aria-label="Flip flashcard"><span id="sideLabel" class="eyebrow">FRONT</span><span id="cardText"></span><span class="flipHint">Click to reveal the other side ↻</span></button><div id="reviewActions"><button id="again" type="button">Practice again</button><button id="known" class="primary" type="button">Got it ✓</button></div><button id="restart" type="button">Start shuffled review</button></section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main><footer>Small steps. More words. New possibilities.</footer><script src="app.js"></script>
+</body>
+</html>
