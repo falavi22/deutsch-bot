@@ -165,8 +165,10 @@ docker compose run --rm bot python -m unittest discover -s . -p 'test_*.py'
 ```
 
 154 unit tests with in-memory SQLite and a fake Telegram API, no network or
-models needed. Docker and offline AI checks are listed in
-[STATUS.md](STATUS.md).
+models needed. The Docker deployment was also verified end to end: clean build,
+model download and persistence, restart without network, and offline
+transcription, translation and clip encoding in a fresh container. Results:
+[STATUS.md](STATUS.md#test-results-2026-12-04).
 
 <details>
 <summary><b>Running without Docker</b></summary>
@@ -187,21 +189,22 @@ cp .env.example .env    # set the owner ID and token
 refuses to start a second instance.
 </details>
 
-## Limitations
+## Operational notes
 
-- Invites are created with the command above; there is no invite command yet.
-- Review sessions and media jobs in progress are lost on restart; cards and
-  schedules are kept.
-- One media job runs at a time, with up to three queued.
-- Recognition and translation make mistakes, especially with music, noise or
-  unclear speech. Recognition is not pronunciation scoring.
+- Telegram requires outbound internet access; AI processing runs offline.
+- Reviews and media jobs in progress do not survive a restart; cards and
+  schedules do. One media job runs at a time, up to three are queued.
+- Recognition and translation quality depends on the audio; recognition is not
+  pronunciation scoring.
+
+Full list: [STATUS.md](STATUS.md#operational-notes).
 
 ## Project documents
 
 | Document | Contents |
 |---|---|
-| [REASONING.md](REASONING.md) | Engineering decisions and their evidence |
-| [STATUS.md](STATUS.md) | Verification scope and open points |
+| [REASONING.md](REASONING.md) | Engineering decisions, their effects and code locations |
+| [STATUS.md](STATUS.md) | Test results and operational notes |
 | [CLAUDE.md](CLAUDE.md) | Instructions for AI coding agents |
 
 ## Browser app (separate)

@@ -9,7 +9,7 @@ transcription and translation. The browser app (`index.html`, `app.js`,
 ## Context files
 Read at the start of every session:
 1. README.md – what the bot does, setup, configuration
-2. STATUS.md – verification, open points
+2. STATUS.md – test results, operational notes
 3. REASONING.md – engineering decisions
 
 ## Module map
