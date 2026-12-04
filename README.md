@@ -14,8 +14,8 @@
 Deutsch Bot keeps German flashcards on a spaced-repetition schedule, reminds you
 when cards are due, grades typed or spoken answers, and turns German audio and
 video into short, sentence-aligned study clips with English or Persian
-translations. No cloud AI service, API key or paid API is involved: Telegram is
-the only external service.
+translations. No cloud AI service or AI API key is needed; the only credential
+is a Telegram bot token, and Telegram is the only external service.
 
 ## Highlights
 
@@ -56,7 +56,7 @@ German voice / audio / video (≤ 19 MB; longer files: pick a 10-minute section)
    └─ FFmpeg ──────── Opus audio or H.264/AAC video clips
    │
    ▼
-10 clips at a time ─► Add flashcard · Save video
+~10 sentences at a time ─► Add flashcard · Save video
 ```
 
 ## Quick start
@@ -64,13 +64,14 @@ German voice / audio / video (≤ 19 MB; longer files: pick a 10-minute section)
 Requires Docker with Compose and about 3.5 GB of disk.
 
 ```sh
-git clone <repository-url> deutsch-bot && cd deutsch-bot
+git clone https://github.com/falavi22/deutsch-bot.git && cd deutsch-bot
 cp .env.example .env        # set DEUTSCH_BOT_OWNER_ID and TELEGRAM_BOT_TOKEN
 docker compose up --build -d
 docker compose logs -f bot  # "Ready: @your_bot" once started
 ```
 
-- **Token:** create a bot with [@BotFather](https://t.me/BotFather).
+- **Telegram bot token (required):** create a bot with
+  [@BotFather](https://t.me/BotFather). No cloud AI API key is needed.
 - **Owner ID:** your numeric Telegram user ID. Only this account can use the bot
   until you invite others.
 - **First start:** downloads Whisper `small` and two Argos Translate packages
