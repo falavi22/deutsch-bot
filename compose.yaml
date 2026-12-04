@@ -1,0 +1,24 @@
+# Settings come from .env (see .env.example). DEUTSCH_BOT_STATE and
+# DEUTSCH_BOT_PYTHON are fixed container wiring, not user settings.
+services:
+  bot:
+    build: .
+    image: deutsch-bot:local
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DEUTSCH_BOT_STATE: /data
+      DEUTSCH_BOT_PYTHON: python
+    volumes:
+      - deutsch_bot_data:/data
+    init: true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  deutsch_bot_data:

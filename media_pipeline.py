@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from config import state_dir
+from config import state_dir, threads, whisper_dir
 
 
 def sentences_from_words(words):
@@ -82,7 +82,7 @@ def process(source, output, count, language, video, start=0):
     section_duration = min(600, duration - start)
     wav = output / 'speech.wav'
     ffmpeg('-ss', start, '-protocol_whitelist', 'file,pipe', '-i', source, '-t', section_duration, '-vn', '-ac', '1', '-ar', '16000', wav)
-    model = WhisperModel(str(state / 'models' / 'whisper-small'), device='cpu', compute_type='int8', cpu_threads=2, local_files_only=True)
+    model = WhisperModel(str(whisper_dir(state)), device='cpu', compute_type='int8', cpu_threads=threads('MEDIA_CPU_THREADS', 2), local_files_only=True)
     def recognize(vad):
         segments, _ = model.transcribe(str(wav), language='de', word_timestamps=True,
                                        vad_filter=vad, beam_size=5)

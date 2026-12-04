@@ -13,7 +13,7 @@ import time
 import unicodedata
 import urllib.request
 from review import INTERVALS, mark_answer, matches, next_stage
-from config import owner_id, state_dir
+from config import default_timezone, owner_id, state_dir, validate
 
 STATE = state_dir()
 OWNER = owner_id()
@@ -149,7 +149,7 @@ class Bot:
 
     def review_zone(self):
         row = self.db.execute('SELECT timezone FROM reminders WHERE user_id=?', (self.owner,)).fetchone()
-        return ZoneInfo(row[0] if row else 'Europe/Berlin')
+        return ZoneInfo(row[0] if row else default_timezone())
 
     def format_due(self, due):
         if due <= 0:
@@ -1115,7 +1115,7 @@ class Bot:
         if self.queue or self.pending:
             return
         with self.db:
-            self.db.execute('INSERT OR IGNORE INTO reminders(user_id) VALUES (?)', (self.owner,))
+            self.db.execute('INSERT OR IGNORE INTO reminders(user_id,timezone) VALUES (?,?)', (self.owner, default_timezone()))
         timezone, last_slot = self.db.execute('SELECT timezone,slot FROM reminders WHERE user_id=?', (self.owner,)).fetchone()
         local = datetime.fromtimestamp(now, ZoneInfo(timezone))
         if local.hour < 7 or local.hour > 22:
@@ -1603,6 +1603,7 @@ def main():
     try:fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:raise SystemExit('Bot already running')
     if OWNER <= 0:raise SystemExit('Set DEUTSCH_BOT_OWNER_ID to your numeric Telegram user ID')
+    validate()  # timezone, Whisper model and thread settings
     # The token never reaches child processes (media pipeline, voice worker).
     token = os.environ.pop('TELEGRAM_BOT_TOKEN', '').strip()
     if not token:

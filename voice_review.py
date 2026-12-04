@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import threading
-from config import state_dir
+from config import state_dir, threads, whisper_dir
 
 class VoiceAnswers:
     def __init__(self, api, state):
@@ -102,7 +102,7 @@ def load_model(state):
     global _MODEL
     if _MODEL is None:
         from faster_whisper import WhisperModel
-        _MODEL = WhisperModel(str(state/'models'/'whisper-small'), device='cpu', compute_type='int8', cpu_threads=4, local_files_only=True)
+        _MODEL = WhisperModel(str(whisper_dir(state)), device='cpu', compute_type='int8', cpu_threads=threads('VOICE_CPU_THREADS', 4), local_files_only=True)
         _MODEL.transcribe(np_silence(), language='de', beam_size=1)  # warm-up
     return _MODEL
 
