@@ -1,12 +1,13 @@
 # Engineering decisions
 
-The key design choices, what they achieve, and where to find them in the code.
+The key design choices, what they achieve, and where to find them in the code
+(modules in `app/`, scripts in `scripts/`).
 
 ## Local AI
 
 | Decision | Effect | Where |
 |---|---|---|
-| Local models (faster-whisper, pysbd, Argos Translate, FFmpeg) instead of AI APIs | Speech and transcripts never go to a model provider; no API key or usage cost | `media_pipeline.py`, `voice_review.py`, `run.sh` (`HF_HUB_OFFLINE=1`) |
+| Local models (faster-whisper, pysbd, Argos Translate, FFmpeg) instead of AI APIs | Speech and transcripts never go to a model provider; no API key or usage cost | `media_pipeline.py`, `voice_review.py`, `scripts/run.sh` (`HF_HUB_OFFLINE=1`) |
 | Whisper on CPU with int8 quantisation, `small` by default | Runs without a GPU; model size configurable via `WHISPER_MODEL` | `config.py`, `WhisperModel(..., device='cpu', compute_type='int8')` |
 | Complete sentences as study units | Clips never cut a sentence by word count or pause; unpunctuated speech stays together and is marked as uncertain | `media_pipeline.learning_phrases` |
 | Second recognition pass without the voice filter when the result is sparse | Music or quiet speech is not discarded | `media_pipeline.process` |
@@ -31,8 +32,8 @@ The key design choices, what they achieve, and where to find them in the code.
 | Invite-only access, per-user queries, one-time button tokens | Accounts are isolated; stale or replayed buttons do nothing | `MultiUserBot`, `Bot` |
 | Polling errors logged by exception type only; token removed from the environment before workers start | Tokens, URLs and speech stay out of logs and child processes | `bot.main` |
 | All settings from environment variables, validated before startup | No personal data in the code; invalid values fail fast with a clear message | `config.py`, `.env.example` |
-| Models downloaded at first start into a volume, not baked into the image | Smaller image; a new `WHISPER_MODEL` needs no rebuild; later starts need no download | `docker-entrypoint.sh`, `setup_models.py` |
-| spaCy sentence cache for Argos built from the installed package | Translation works without network access | `setup_models.ensure_spacy_cache` |
+| Models downloaded at first start into a volume, not baked into the image | Smaller image; a new `WHISPER_MODEL` needs no rebuild; later starts need no download | `scripts/setup_models.py`, `compose.yaml` volume |
+| spaCy sentence cache for Argos built from the installed package | Translation works without network access | `scripts/setup_models.py` (`ensure_spacy_cache`) |
 | Non-root container, `umask 077`, no secrets in the image | State files are private to the bot user | `Dockerfile`, `.dockerignore` |
 
 ## Review cycle

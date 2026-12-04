@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from folder_test_helper import pick_general
+from tests.folder_test_helper import pick_general
 from bot import MultiUserBot, OWNER
 from media_bot import MediaManager, MAX_BYTES
 from media_pipeline import group_sentences, sentences_from_words

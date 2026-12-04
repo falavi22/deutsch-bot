@@ -161,7 +161,7 @@ Answer grading is rule-based, not AI-based.
 ## Testing
 
 ```sh
-docker compose run --rm bot python -m unittest discover -s . -p 'test_*.py'
+docker compose run --rm bot python -m unittest   # or locally: python -m unittest
 ```
 
 154 unit tests with in-memory SQLite and a fake Telegram API, no network or
@@ -179,14 +179,13 @@ Python 3.11+ (tested with 3.12) on Linux or macOS, about 3 GB of disk.
 python3 -m venv ~/.deutsch-bot/venv
 ~/.deutsch-bot/venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu "$(grep '^torch==' requirements.lock.txt)"
 ~/.deutsch-bot/venv/bin/pip install -r requirements.lock.txt
-~/.deutsch-bot/venv/bin/python setup_models.py
 cp .env.example .env    # set the owner ID and token
-./run.sh
+scripts/run.sh
 ```
 
-`run.sh` loads `.env`, stores state in `~/.deutsch-bot` unless
-`DEUTSCH_BOT_STATE` is set (use the same value for `setup_models.py`), and
-refuses to start a second instance.
+`scripts/run.sh` loads `.env`, validates the settings, downloads missing models
+(first start only) and starts the bot. State is stored in `~/.deutsch-bot`
+unless `DEUTSCH_BOT_STATE` is set; a second instance is refused.
 </details>
 
 ## Operational notes
@@ -199,7 +198,21 @@ refuses to start a second instance.
 
 Full list: [STATUS.md](STATUS.md#operational-notes).
 
-## Project documents
+## Repository layout
+
+```
+app/                  bot source code
+├─ bot.py             polling loop, invites, per-user sessions, reviews
+├─ review.py          review ladder, answer matching, corrections
+├─ media_bot.py       Telegram client, media job queue and delivery
+├─ media_pipeline.py  Whisper → pysbd → Argos → FFmpeg (subprocess)
+├─ voice_review.py    voice-answer worker
+└─ config.py          environment settings and validation
+scripts/              run.sh, setup_models.py, docker-entrypoint.sh
+tests/                unit tests (154) and test helpers
+web/                  standalone browser app
+Dockerfile · compose.yaml · requirements*.txt · .env.example
+```
 
 | Document | Contents |
 |---|---|
@@ -209,11 +222,11 @@ Full list: [STATUS.md](STATUS.md#operational-notes).
 
 ## Browser app (separate)
 
-`index.html`, `app.js` and `style.css` form a standalone flashcard page without
+`web/` holds a standalone flashcard page without
 dependencies: add, edit, search and practise cards, with JSON export and import,
 stored in the browser's localStorage. It shares no data with the bot and has no
-spaced repetition. Open `index.html` directly or serve the folder with
-`python3 -m http.server 8080 --bind 127.0.0.1`.
+spaced repetition. Open `web/index.html` directly or serve it with
+`python3 -m http.server 8080 --bind 127.0.0.1 -d web`.
 
 ## Development
 

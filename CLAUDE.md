@@ -3,8 +3,7 @@
 ## Project
 Private, invite-only Telegram bot for learning German: spaced-repetition
 flashcards, local voice answers, and audio/video lessons with local
-transcription and translation. The browser app (`index.html`, `app.js`,
-`style.css`) is separate and shares no data with the bot.
+transcription and translation. The browser app in `web/` is separate and shares no data with the bot.
 
 ## Context files
 Read at the start of every session:
@@ -15,26 +14,29 @@ Read at the start of every session:
 ## Module map
 | File | Role |
 |---|---|
-| `bot.py` | Polling loop, `MultiUserBot` (invites, routing), `Bot` (per-user commands, reviews, folders, schema) |
-| `review.py` | Review ladder, answer matching, correction markup |
-| `media_bot.py` | Telegram HTTP client, media job queue and delivery |
-| `media_pipeline.py` | Subprocess: Whisper → pysbd → Argos → FFmpeg clips |
-| `voice_review.py` | Voice-answer queue and long-lived Whisper child |
-| `config.py` | All environment settings and their validation |
-| `setup_models.py` | Downloads missing models only |
-| `run.sh`, `docker-entrypoint.sh`, `Dockerfile`, `compose.yaml` | Start and container setup |
+| `app/bot.py` | Polling loop, `MultiUserBot` (invites, routing), `Bot` (per-user commands, reviews, folders, schema) |
+| `app/review.py` | Review ladder, answer matching, correction markup |
+| `app/media_bot.py` | Telegram HTTP client, media job queue and delivery |
+| `app/media_pipeline.py` | Subprocess: Whisper → pysbd → Argos → FFmpeg clips |
+| `app/voice_review.py` | Voice-answer queue and long-lived Whisper child |
+| `app/config.py` | All environment settings and their validation |
+| `scripts/setup_models.py` | Validates settings; downloads missing models only |
+| `scripts/run.sh` | Loads `.env`, runs model setup, starts the bot offline |
+| `scripts/docker-entrypoint.sh`, `Dockerfile`, `compose.yaml` | Container setup |
+| `tests/` | Unit tests; `tests/__init__.py` puts `app/` on the import path |
+| `web/` | Standalone browser app |
 
 ## Commands
-- Tests: `python -m unittest discover -s . -p 'test_*.py'` (needs `pysbd`), or
-  `docker compose run --rm bot python -m unittest discover -s . -p 'test_*.py'`
-- Run: `docker compose up --build` (needs `.env`), or `./run.sh`
+- Tests: `python -m unittest` from the repository root (needs `pysbd`), or
+  `docker compose run --rm bot python -m unittest`
+- Run: `docker compose up --build` (needs `.env`), or `scripts/run.sh`
 
 ## Rules
 - Everything except Telegram runs locally. No cloud or paid AI APIs.
 - The bot core stays standard-library only; ML and media packages
   (faster-whisper, argostranslate, pysbd, av) are imported lazily inside workers.
 - No personal data in code, tests or docs: IDs, usernames, tokens, names, paths.
-  Every setting comes from `config.py`.
+  Every setting comes from `app/config.py`.
 - Never log exception text, tokens, URLs or user speech.
 - SQL: bound parameters only; every query is scoped to the user.
 - Escape user text before sending it with `parse_mode='HTML'`.
@@ -55,7 +57,7 @@ Read at the start of every session:
 - Models and the image need several GB of disk.
 - Telegram Bot API downloads are limited to 20 MB (the bot uses 19 MB).
 - Argos Translate needs spaCy's sentence-model cache; without it, it calls
-  `spacy download` (network). `setup_models.py` builds the cache offline; do not
+  `spacy download` (network). `scripts/setup_models.py` builds the cache offline; do not
   import `argostranslate.translate` or `.sbd` there before that step.
 
 ## Workflow

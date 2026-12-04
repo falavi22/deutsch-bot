@@ -1,7 +1,7 @@
 import sqlite3
 import unittest
 from bot import MultiUserBot, OWNER, MENU_COMMANDS
-from folder_test_helper import pick_general
+from tests.folder_test_helper import pick_general
 
 
 class MenuTests(unittest.TestCase):

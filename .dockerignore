@@ -1,25 +1,8 @@
-# Only the Python sources, run.sh, the entrypoint and the lock file are needed.
-.git
-.gitignore
-.dockerignore
-.env
-.env.*
-token
-__pycache__
-*.pyc
-venv
-.venv
-state
-models
-*.sqlite3
-*.sqlite3-journal
-*.sqlite
-*.db
-*.log
-*.lock
-*.md
-Dockerfile
-compose.yaml
-index.html
-app.js
-style.css
+# Allowlist: the image needs only the code, scripts, tests and the lock file.
+*
+!app/
+!scripts/
+!tests/
+!requirements.lock.txt
+**/__pycache__
+**/*.pyc

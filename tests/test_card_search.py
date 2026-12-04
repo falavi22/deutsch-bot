@@ -1,7 +1,7 @@
 import sqlite3
 import unittest
 
-from folder_test_helper import pick_general
+from tests.folder_test_helper import pick_general
 from bot import Bot, MultiUserBot, OWNER
 
 

@@ -1,7 +1,7 @@
 import sqlite3
 import unittest
 from unittest.mock import patch
-from folder_test_helper import pick_general
+from tests.folder_test_helper import pick_general
 from bot import Bot, MultiUserBot, OWNER
 from review import INTERVALS, matches, next_stage
 

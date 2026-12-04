@@ -1,11 +1,16 @@
-"""Download the free local models once. Run with the dedicated virtualenv.
+"""Validate the settings and download the free local models once.
 
-Safe to run on every start: only missing models are downloaded, so a complete
-state directory needs no network. Each WHISPER_MODEL has its own directory.
+Run by scripts/run.sh before every start: only missing models are downloaded,
+so a complete state directory needs no network. Each WHISPER_MODEL has its own
+directory.
 """
 import os
+from pathlib import Path
 import shutil
-from config import state_dir, whisper_dir, whisper_model
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'app'))
+from config import state_dir, validate, whisper_dir, whisper_model
+validate()  # fail before any download
 state = state_dir()
 os.environ.setdefault('ARGOS_PACKAGES_DIR', str(state / 'models' / 'argos'))
 os.environ.setdefault('ARGOS_DEVICE_TYPE', 'cpu')

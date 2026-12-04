@@ -2,7 +2,7 @@ import sqlite3
 import tempfile
 import unittest
 from bot import Bot, OWNER
-from folder_test_helper import pick_general
+from tests.folder_test_helper import pick_general
 
 class BotTests(unittest.TestCase):
     def setUp(self):
